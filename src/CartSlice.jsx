@@ -16,7 +16,14 @@ export const CartSlice = createSlice({
           );
         
     },
-    updateQuantity: (state, action) => {
+        updateQuantity: (state, action) => {
+            const { name, quantity } = action.payload;
+          
+            const item = state.items.find(item => item.name === name);
+          
+            if (item) {
+              item.quantity = quantity;
+          }
 
     
     },
